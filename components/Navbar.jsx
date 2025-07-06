@@ -117,6 +117,7 @@ const Navbar = () => {
           { label: "Referral", path: "/referral" },
           { label: "Skills", path: "/course/jobdescription" },
           { label: "ATS Resume", path: "/atsresume" },
+          {label:" privacy policy",path:"/policy"},
           { label: "For Recruiters", path: "/hr" },
         ].map((item) => (
           <li

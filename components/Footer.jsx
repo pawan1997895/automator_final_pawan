@@ -84,7 +84,7 @@ const Footer = () => {
                 {section === "Quick Links" &&
                   [
                     { name: "Home", path: "/" },
-                    { name: "Privacy Policy", path: "/privacy" },
+                    { name: "Privacy Policy", path: "/policy" },
                     { name: "About", path: "/about" },
                   ].map((item) => (
                     <FooterLink key={item.name} href={item.path} text={item.name} />

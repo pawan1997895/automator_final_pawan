@@ -132,7 +132,8 @@ automator_final/
 ### For Job Seekers
 
 1. **Sign up/Login** to create your account
-2. **Upload your resume** to get started with AI analysis
+2. **Upload your Gemini Key** to get started with AI analysis
+2. **Upload your resume** to complete your account.
 3. **Complete your profile** with job preferences and target roles
 4. **Get skill recommendations** based on real job listings
 5. **Practice interviews** with our AI coach
@@ -245,7 +246,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 If you encounter any issues or have questions:
 - Create an issue on GitHub
 - Contact us through the application
-- Email: support@automator.com
+- Email: contact@jobformautomator.com
 
 ---
 

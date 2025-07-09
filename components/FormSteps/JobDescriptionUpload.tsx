@@ -448,7 +448,7 @@ const JobDescriptionUpload = () => {
                     disabled={isProcessingJDs}
                   >
                     <Sparkles className="mr-2 h-4 w-4" />
-                    <span>Get Job Description from AI</span>
+                    <span>Get Auto-JD</span>
                   </Button>
                   <Button
                     onClick={handleAddJob}

@@ -121,7 +121,7 @@ function HeroSection() {
                 <img src="/images/Img4.png" alt="User avatar" className="w-8 h-8 rounded-full border-2 border-[#11011E]" onError={(e) => { e.currentTarget.src = "https://placehold.co/32x32/B6B6B6/000000?text=X"; }} />
               </div>
               <span className="text-[#B6B6B6] text-sm font-roboto ml-2">
-                <span className="text-white font-bold">450+</span> JobSeekers using JobForm Automator.
+                <span className="text-white font-bold">450+</span> JobSeekers using Jobform Automator.
               </span>
             </div>
           </div>

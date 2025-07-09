@@ -7,7 +7,7 @@ const PrivacySection = () => {
         {/* Main Title */}
         <header className="text-center">
           <h1 className="text-3xl sm:text-4xl font-bold mb-6">
-            Privacy and Security Policy for JobForm Automator
+            Privacy and Security Policy for Jobform Automator
           </h1>
         </header>
 
@@ -17,7 +17,7 @@ const PrivacySection = () => {
             Introduction
           </h2>
           <p className="text-base sm:text-lg text-[#B6B6B6] leading-7">
-            Welcome to JobForm Automator! We are committed to protecting your
+            Welcome to Jobform Automator! We are committed to protecting your
             privacy and ensuring the security of your data while you use our
             browser extension. This Privacy and Security Policy explains how we
             collect, use, and safeguard your information. By using our
@@ -211,27 +211,27 @@ const PrivacySection = () => {
             Effortless Payment Solutions
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#B6B6B6]">
-            JobForm Automator offers a convenient payment system for its services.
+            Jobform Automator offers a convenient payment system for its services.
             Users can easily subscribe to the tool using popular payment methods,
             ensuring a smooth and secure transaction process. The focus is on providing
             a hassle-free payment experience, allowing users to quickly access the tool’s
             features and streamline their job application process. For detailed information
-            on the payment options and pricing, you can visit the JobForm Automator website.
+            on the payment options and pricing, you can visit the Jobform Automator website.
           </p>
         </section>
 
         {/* Bot Policy */}
         <section className="space-y-6">
           <h2 className="text-xl sm:text-2xl font-semibold text-white">
-            Policy for Using JobForm Automator Bot
+            Policy for Using Jobform Automator Bot
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#B6B6B6]">
-            JobForm Automator offers a convenient payment system for its services.
+            Jobform Automator offers a convenient payment system for its services.
             Users can easily subscribe to the tool using popular payment methods,
             ensuring a smooth and secure transaction process. The focus is on providing
             a hassle-free payment experience, allowing users to quickly access the tool’s
             features and streamline their job application process. For detailed information
-            on the payment options and pricing, you can visit the JobForm Automator website.
+            on the payment options and pricing, you can visit the Jobform Automator website.
           </p>
         </section>
 
@@ -243,7 +243,7 @@ const PrivacySection = () => {
           <div className="ml-4 space-y-4">
             <div>
               <h3 className="text-lg sm:text-xl font-medium mb-2">
-                Refund Policy for JobForm Automator
+                Refund Policy for Jobform Automator
               </h3>
               <ul className="list-disc list-inside space-y-2 text-[#B6B6B6]">
                 <li>

@@ -12,7 +12,7 @@ const FAQSection = () => {
 
   const faqs = [
     {
-      question: "How does JobForm Automator help HRs?",
+      question: "How does Jobform Automator help HRs?",
       answer:
         "It automates resume downloads, parsing, candidate outreach, and even interviews—so you spend less time on manual work and more time hiring the right people.",
     },

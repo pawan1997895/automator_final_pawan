@@ -48,7 +48,7 @@ const ReferralStats = () => {
             50% off when you share on LinkedIn
           </h3>
           <p className="font-roboto text-sm text-[#B6B6B6] leading-relaxed">
-          Just share a LinkedIn post about JobForm Automator.Then, email us the post link to receive 50% off your subscription.
+          Just share a LinkedIn post about Jobform Automator.Then, email us the post link to receive 50% off your subscription.
           </p>
         </div>
 

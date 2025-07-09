@@ -9,28 +9,28 @@ const TestimonialSection = () => {
       name: "Arun Kumar",
       role: "React JS Consultant",
       feedback:
-        "JobForm Automator streamlined my application process, saving me countless hours. Thanks to it, I secured a position at <span style=\"font-size: 1.2em; color: #1e90ff;\">Infosys</span> and couldn't be happier!",
+        "Jobform Automator streamlined my application process, saving me countless hours. Thanks to it, I secured a position at <span style=\"font-size: 1.2em; color: #1e90ff;\">Infosys</span> and couldn't be happier!",
       image: "/images/team1.png",
     },
     {
       name: "Godchoice Bright",
       role: "Full Stack Engineer",
       feedback:
-        "This tool transformed my job search, making it efficient and stress-free. I landed my dream role at <span style=\"font-size: 1.2em; color: #1e90ff;\">Uplers</span>, and I highly recommend JobForm Automator!",
+        "This tool transformed my job search, making it efficient and stress-free. I landed my dream role at <span style=\"font-size: 1.2em; color: #1e90ff;\">Uplers</span>, and I highly recommend Jobform Automator!",
       image: "/images/team2.png",
     },
     {
       name: "Emma",
       role: "Sales And Marketing Specialist",
       feedback:
-        "JobForm Automator helped me stand out and land interviews at top companies. I’m now proudly working at <span style=\"font-size: 1.2em; color: #1e90ff;\">PolicyStacker</span>, and this tool made all the difference!",
+        "Jobform Automator helped me stand out and land interviews at top companies. I’m now proudly working at <span style=\"font-size: 1.2em; color: #1e90ff;\">PolicyStacker</span>, and this tool made all the difference!",
       image: "/images/team3.png",
     },
     {
       name: "Isah Muhammed",
       role: "Software Engineer- Nodejs",
       feedback:
-        "Using JobForm Automator was a game-changer! It simplified my applications and helped me secure a role at <span style=\"font-size: 1.2em; color: #1e90ff;\">Paytm</span>. Highly recommend it to every job seeker!",
+        "Using Jobform Automator was a game-changer! It simplified my applications and helped me secure a role at <span style=\"font-size: 1.2em; color: #1e90ff;\">Paytm</span>. Highly recommend it to every job seeker!",
       image: "/images/team4.png",
     },
     

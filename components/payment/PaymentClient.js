@@ -125,7 +125,7 @@ const PaymentClient = () => {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: order.amount,
         currency,
-        name: "JobForm Automator",
+        name: "Jobform Automator",
         description: "Subscription",
         order_id: order.id,
         handler: async function (response) {
@@ -327,7 +327,7 @@ const PaymentClient = () => {
             className="rounded-3xl p-6 sm:p-8 bg-[#1A0229]/60 backdrop-blur-xl border border-[#ECF1F0]/10 shadow-2xl hover:shadow-[0_0_20px_rgba(15,174,150,0.2)] transition-all duration-500"
           >
             <h2 className="text-xl sm:text-2xl font-semibold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#0FAE96] to-[#ECF1F0]">
-              Why JobForm Automator?
+              Why Jobform Automator?
             </h2>
             <div className="space-y-4 sm:space-y-5 text-[#B6B6B6] text-sm sm:text-base">
               {[
@@ -528,7 +528,7 @@ const PaymentClient = () => {
       </motion.main>
 
       <footer className="py-6 text-center text-[#B6B6B6] mt-10 text-sm sm:text-base">
-        <p>© 2025 JobForm Automator. Crafted with ❤️ for job seekers.</p>
+        <p>© 2025 Jobform Automator. Crafted with ❤️ for job seekers.</p>
       </footer>
     </div>
   );

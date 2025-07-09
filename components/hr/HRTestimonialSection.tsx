@@ -30,7 +30,7 @@ const TestimonialSection = () => {
       name: "Mark Thompson",
       role: "VP of Human Resources, Workday, Inc.",
       feedback:
-        "JobForm Automator enabled us to efficiently fill a critical role within 48 hours, improving our hiring agility.",
+        "Jobform Automator enabled us to efficiently fill a critical role within 48 hours, improving our hiring agility.",
       image: "/images/hrteam4.png",
     },
   ];

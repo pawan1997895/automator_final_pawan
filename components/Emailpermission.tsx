@@ -84,7 +84,7 @@ const EmailPermission = () => {
           Enable Automated Email Sending
         </h2>
         <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-          Allow JobForm Automator to send applications on your behalf. This secure access
+          Allow Jobform Automator to send applications on your behalf. This secure access
           enables automatic submission to multiple companies while maintaining your
           professional email presence.
         </p>

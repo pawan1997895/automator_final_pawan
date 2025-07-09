@@ -163,7 +163,7 @@ const HowItWorks = () => {
           4 Features, 1 Goal, Great Hire.
         </h1>
         <p className="text-[#B6B6B6] max-w-3xl text-sm md:text-lg leading-relaxed">
-          Why HR teams switch to JobForm Automator
+          Why HR teams switch to Jobform Automator
         </p>
       </div>
 

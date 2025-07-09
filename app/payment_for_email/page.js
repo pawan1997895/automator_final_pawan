@@ -94,7 +94,7 @@ const Payment = () => {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
         amount: order.amount,
         currency,
-        name: "JobForm Automator",
+        name: "Jobform Automator",
         description: "Subscription",
         order_id: order.id,
         handler: async function (response) {

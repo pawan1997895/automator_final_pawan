@@ -127,7 +127,7 @@ const StatsSection = () => {
             </h1>
 
             <p className="text-[#B6B6B6] text-base md:text-lg">
-              Stop the manual grind. JobForm Automator fills applications, optimizes your resume, and connects you with recruiters automatically, across LinkedIn, Monster, and company sites.
+              Stop the manual grind. Jobform Automator fills applications, optimizes your resume, and connects you with recruiters automatically, across LinkedIn, Monster, and company sites.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -147,7 +147,7 @@ const StatsSection = () => {
                 <img src="/images/Img3.png" alt="User avatar" className="w-8 h-8 rounded-full border-2 border-[#11011E]" />
                 <img src="/images/Img4.png" alt="User avatar" className="w-8 h-8 rounded-full border-2 border-[#11011E]" />
               </div>
-              <p className="text-sm text-[#B6B6B6]"><span className="text-white font-medium">100+</span> job seekers are using JobForm Automator!</p>
+              <p className="text-sm text-[#B6B6B6]"><span className="text-white font-medium">100+</span> job seekers are using Jobform Automator!</p>
             </div>
           </div>
 
@@ -224,7 +224,7 @@ const StatsSection = () => {
                 Proven Success – Join <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#0FAE96] to-cyan-400">Thousands of Empowered Job Seekers</span>
               </h2>
               <p className="text-[#B6B6B6] text-lg md:text-xl max-w-3xl mx-auto">
-                Our commitment to your success is reflected in every metric. See how JobForm Automator empowers careers.
+                Our commitment to your success is reflected in every metric. See how Jobform Automator empowers careers.
               </p>
             </div>
 
@@ -272,7 +272,7 @@ const StatsSection = () => {
             <div className="mb-20">
               <div className="text-center mb-16">
                 <h3 className="text-[#ECF1F0] font-raleway font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
-                  Why JobForm Automator is Your <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#0FAE96] to-teal-400">Ultimate Job Search Companion</span>
+                  Why Jobform Automator is Your <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#0FAE96] to-teal-400">Ultimate Job Search Companion</span>
                 </h3>
                 <p className="text-[#B6B6B6] text-lg md:text-xl max-w-3xl mx-auto">
                   Supercharge your job search with intelligent automation that works tirelessly for you.
@@ -356,7 +356,7 @@ const StatsSection = () => {
                     Ready to Revolutionize Your Job Search?
                   </h3>
                   <p className="text-[#B6B6B6] text-lg md:text-xl mb-8 max-w-2xl">
-                    Experience how JobForm Automator can significantly boost your application rate and secure interviews faster.
+                    Experience how Jobform Automator can significantly boost your application rate and secure interviews faster.
                   </p>
                 </div>
 

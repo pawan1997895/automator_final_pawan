@@ -577,7 +577,7 @@ export default function GetHired() {
             </div>
             {/* Text */}
             <span className="text-xs sm:text-sm text-gray-300 leading-none self-center">
-              and 350+ jobseekers using JobForm Automator
+              and 350+ jobseekers using Jobform Automator
             </span>
           </div>
 

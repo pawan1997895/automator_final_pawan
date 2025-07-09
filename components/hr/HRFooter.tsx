@@ -1,6 +1,3 @@
-
-
-
 "use client";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
@@ -47,8 +44,14 @@ const Footer = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {/* Logo and Social Links */}
+          {/* Logo, Company Name and Social Links */}
           <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center space-y-6">
+            {/* ✅ Company/App Name */}
+            <h2 className="text-2xl font-semibold text-white tracking-wide text-center">
+              Jobform Automator
+            </h2>
+
+            {/* Social Icons */}
             <div className="flex flex-wrap gap-5">
               {socialLinks.map(({ name, color, link }) => (
                 <a
@@ -67,6 +70,8 @@ const Footer = () => {
                 </a>
               ))}
             </div>
+
+            {/* Contact Info */}
             <p className="mt-4 text-sm text-gray-400 font-light text-center">
               +91 9766116839
               <br />
@@ -79,29 +84,33 @@ const Footer = () => {
             <div key={section} className="flex flex-col space-y-4">
               <h3 className="text-lg font-bold text-white relative inline-flex items-center group">
                 {section}
-                {/* <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-[#0FAE96] 
-                group-hover:w-full transition-all duration-300"></span> */}
               </h3>
               <ul className="space-y-3 mt-2">
                 {section === "Dashboard" &&
                   [
                     { name: "Overview", path: "/hr" },
                     { name: "Talent Insights", path: "/hr/interview" },
-                    {name: "Privacy Policy", path: "/hr/policy" },
-                  ].map((item) => <FooterLink key={item.name} href={item.path} text={item.name} />)}
+                    { name: "Privacy Policy", path: "/hr/policy" },
+                  ].map((item) => (
+                    <FooterLink key={item.name} href={item.path} text={item.name} />
+                  ))}
 
                 {section === "Actions" &&
                   [
                     { name: "Parse resumes", path: "/hr/resumeUpload" },
                     { name: "One-Click Download", path: "/hr/resumeUpload" },
                     { name: "Automated Outreach", path: "/hr/resumeUpload" },
-                  ].map((item) => <FooterLink key={item.name} href={item.path} text={item.name} />)}
+                  ].map((item) => (
+                    <FooterLink key={item.name} href={item.path} text={item.name} />
+                  ))}
 
                 {section === "Support" &&
                   [
                     { name: "Contact Us", path: "/hr/contactUs" },
                     { name: "Settings", path: "/hr/settings" },
-                  ].map((item) => <FooterLink key={item.name} href={item.path} text={item.name} />)}
+                  ].map((item) => (
+                    <FooterLink key={item.name} href={item.path} text={item.name} />
+                  ))}
               </ul>
             </div>
           ))}
@@ -110,6 +119,7 @@ const Footer = () => {
     </footer>
   );
 };
+
 const FooterLink = ({ href, text }) => (
   <li>
     <Link
@@ -120,4 +130,5 @@ const FooterLink = ({ href, text }) => (
     </Link>
   </li>
 );
+
 export default Footer;

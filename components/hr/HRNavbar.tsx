@@ -104,10 +104,10 @@ const Navbar = () => {
       <div className="flex items-center">
         <Link href="/hr">
         <Image
-          src="/images/Logo.png"
+          src="/images/company_logo.png"
           alt="Logo"
-          width={40}
-          height={40}
+          width={50}
+          height={50}
           className="animate-[logoFade_0.5s_ease-in-out] hover:scale-105 transition-transform duration-200"
         />
         </Link>

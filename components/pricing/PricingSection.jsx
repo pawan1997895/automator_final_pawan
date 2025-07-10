@@ -15,21 +15,18 @@ const PricingSection = () => {
 
 
 
-  // useEffect(() => {
-  //   // Set up the Firebase auth state listener
-  //   const unsubscribe = onAuthStateChanged(auth, (user) => {
-  //     if (user) {
-  //       // User is logged in, set the uid
-  //       setUid(user.uid);
-  //     } else {
-  //       // No user is logged in, redirect to login page
-  //       window.location.href = "/sign-in"; // Replace '/login' with your actual login page route
-  //     }
-  //   });
+  useEffect(() => {
+    // Set up the Firebase auth state listener
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is logged in, set the uid
+        setUid(user.uid);
+      }
+    });
 
-  //   // Cleanup the listener on component unmount
-  //   return () => unsubscribe();
-  // }, [auth]);
+    // Cleanup the listener on component unmount
+    return () => unsubscribe();
+  }, [auth]);
 
   useEffect(() => {
     // Fetch user location data client-side
@@ -61,6 +58,7 @@ const PricingSection = () => {
   useEffect(() => {
     const checkSubscriptionStatus = async (uid) => {
       try {
+        console.log("uid",uid)
         const paymentRef = ref(db, `user/${uid}/Payment`);
         const snapshot = await get(paymentRef);
 
@@ -69,10 +67,13 @@ const PricingSection = () => {
         }
 
         const paymentData = snapshot.val();
+        console.log("paymentData",paymentData)
+        console.log("paymentData.Status",paymentData.Status)
+        console.log("paymentData.End_Date",paymentData.End_Date)
         if (paymentData.Status === "Premium" && paymentData.End_Date) {
           const endDate = new Date(paymentData.End_Date.replace(" ", "T") + "Z");
           const now = new Date();
-
+          console.log("date",endDate,now)
           if (endDate < now) {
             // Downgrade to Free
             await update(paymentRef, {

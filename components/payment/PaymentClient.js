@@ -171,15 +171,14 @@ const PaymentClient = () => {
 
           //UPDATE DATABASE PAYMENT STATUS FOR CANDIDATE OR HRS
           const recentDate = new Date();
-          const startDateStr = recentDate.toISOString().replace("T", " ").split(".")[0];
-
-          // Calculate End_Date (1 month from Start_Date)
+          const startDateStr = recentDate.toISOString().replace("T", " ").split(".")[0]; // 2025-07-10 17:29:55
           const endDate = new Date(recentDate);
           endDate.setMonth(recentDate.getMonth() + 1);
-          const endDateStr = endDate.toISOString().replace("T", " ").split(".")[0];
+          const endDateStr = endDate.toISOString().replace("T", " ").split(".")[0]; // 2025-08-10 17:29:55
           const userPaymentRef = ref(db, `user/${currentUser}/Payment`);
           const hrPaymentRef = ref(db, `hr/${currentUser}/Payment`);
           const hrmetricsRef = ref(db, `hr/${currentUser}/usage/metrics`);
+          const userInterviewRef = ref(db,`hr/${currentUser}`)
           if (section_for === "hr") {
             try {
               // Validate input variables
@@ -219,16 +218,23 @@ const PaymentClient = () => {
             }
           }
           if (section_for == "candidate") {
-            update(userPaymentRef, {
-              Start_Date: startDateStr,
-              End_Date: endDateStr,
-              Status: "Premium",
-              SubscriptionType: "Premium"
-
-            }).then(() => {
-              window.location.href = "/"
-              console.log("HR payment status update!")
-            })
+            try {
+              await update(userPaymentRef, {
+                Start_Date: startDateStr,
+                End_Date: endDateStr,
+                Status: "Premium",
+                SubscriptionType: "Premium"
+              });
+            
+              await set(userInterviewRef, {
+                interview_count: 100
+              });
+            
+              console.log("User payment status updated!");
+              window.location.href = "/";
+            } catch (error) {
+              console.error("Error updating user data:", error);
+            }
           }
 
           const paymentRef = ref(db, `user/${currentUser}/Payment`);

@@ -44,7 +44,7 @@ const GeminiPage: React.FC = () => {
     const paymentRef = ref(db, `hr/${userId}/Payment`);
 
     const genAI = new GoogleGenerativeAI(geminiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
     const prompt = "Write a story about an AI and magic";
 
     try {

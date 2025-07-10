@@ -379,7 +379,15 @@ const JobDescriptionUpload = () => {
         <div className="bg-[rgba(255,255,255,0.02)] shadow-md border border-[rgba(255,255,255,0.05)] rounded-xl overflow-hidden relative">
           <div className="absolute inset-0 bg-gradient-to-br from-[#7000FF]/25 to-[#FF00C7]/25 blur-[180px] opacity-25 pointer-events-none"></div>
           <div className="px-6 py-8 relative">
-            <h2 className="text-2xl font-raleway font-bold text-[#ECF1F0]">🎯 Discover Exactly What You Need to Learn</h2>
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-2xl font-raleway font-bold text-[#ECF1F0]">🎯 Discover Exactly What You Need to Learn</h2>
+              <button
+                onClick={() => window.location.href = '/pricing'}
+                className="bg-gradient-to-r from-[#7000FF] to-[#0FAE96] text-white font-semibold text-xs px-3 py-1.5 rounded-full shadow hover:scale-105 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0FAE96] ml-4"
+              >
+                ⭐ Buy Premium
+              </button>
+            </div>
             <div className="mt-4 bg-[#3b796f13] rounded-xl p-4 border border-[#2D2B3F]">
               <p className="text-[#B6B6B6] font-inter mb-2">
                 Add job descriptions <span className="text-[#0FAE96]">(5 Job Descriptions Recommended)</span>

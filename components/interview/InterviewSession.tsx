@@ -13,7 +13,7 @@ import { debounce } from "lodash";
 import { saveSessionWithRecording } from "@/lib/db-service";
 import { onAuthStateChanged } from "firebase/auth";
 import app, { auth } from "@/firebase/config";
-import { getDatabase, ref, set } from "firebase/database";
+import { getDatabase, ref, set,get,update } from "firebase/database";
 
 export interface SessionTypes {
   jobDescription?: string;
@@ -81,6 +81,7 @@ const InterviewSession: React.FC<InterviewSessionProps> = ({
   const hasStartedInterview = useRef<boolean>(false);
   const continueListeningTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isFinishing, setIsFinishing] = useState<boolean>(false);
+  const [interviewCount, setInterviewCount] = useState<number>(0);
   const accumulatedSpeechRef = useRef<string>("");
   const db = getDatabase(app);
   const { toast } = useToast();
@@ -101,6 +102,17 @@ const InterviewSession: React.FC<InterviewSessionProps> = ({
     });
     return () => unsubscribe();
   }, []);
+
+  // GET INTERVIEW COUNT
+  useEffect(() => {
+    getInterviewCount();
+  }, [uid]);
+
+  const getInterviewCount = async () => {
+    const userInterviewRef = ref(db, `user/${uid}/interview_count`);
+    const snapshot = await get(userInterviewRef);
+    setInterviewCount(snapshot.val());
+  }
 
   const updateUserData = async (uid: string, title: string, hrCode: string) => {
     const key = hrCode + title;
@@ -357,6 +369,15 @@ const InterviewSession: React.FC<InterviewSessionProps> = ({
       }
     };
   }, []);
+
+
+  // INCREASE INTERVIEW COUNT
+  const increaseInterviewCount = async () => {
+    const userInterviewRef = ref(db, `user/${uid}`);
+    await update(userInterviewRef, {
+      interview_count: interviewCount + 1
+    });
+  }
 
   const speakText = async (text: string) => {
     if (!voiceEnabled) return;
@@ -1101,11 +1122,15 @@ const InterviewSession: React.FC<InterviewSessionProps> = ({
     }
 
     return { strengths, improvements };
+
   };
+
+
 
   const handleFinishInterview = async () => {
     if (isFinishing) return;
     setIsFinishing(true);
+    increaseInterviewCount();
     console.log("Finishing interview initiated");
 
     try {

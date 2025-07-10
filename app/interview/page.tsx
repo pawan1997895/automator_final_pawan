@@ -9,7 +9,7 @@ import "./interview.css"
 import { isFirebaseConfigured } from "@/firebase/config";
 import { storage } from "@/firebase/config";
 import SearchParamsHandler from './SearchParamsHandler.jsx';
-import { getDatabase, ref, get } from 'firebase/database';
+import { getDatabase, ref, get, set, child } from 'firebase/database';
 import app from '@/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '@/firebase/config';
@@ -22,7 +22,11 @@ const Index = () => {
   const [code, setCode] = useState("");
   const [isdone, setIsDone] = useState(false);
   const [showMessage, setShowMessage] = useState(false); // New state for message visibility
+  const [interviewCount, setInterviewCount] = useState<number | null>(null);
+  const [paymentStatus, setPaymentStatus] = useState<string>("");
+  const [showPremiumBlock, setShowPremiumBlock] = useState(false);
   const db = getDatabase(app);
+  const loading = interviewCount === null || !paymentStatus;
   console.log("⚠️ Using Firebase?", isFirebaseConfigured, "Storage:", !!storage);
 
   useEffect(() => {
@@ -32,14 +36,11 @@ const Index = () => {
         let title = localStorage.getItem("title") || "";
         let code = localStorage.getItem("hr_code") || "";
         let actualTitle = title.replace(/\s/g, '');
+        console.log("hr_code",code,"title",title)
         setTitle(actualTitle);
         setCode(code);
       } else {
-        toast({
-          title: "Authentication Error",
-          description: "No user is signed in. Please log in.",
-          variant: "destructive",
-        });
+        toast.error("No user is signed in. Please log in.");
         router.push("/sign-in");
       }
     });
@@ -47,8 +48,36 @@ const Index = () => {
     return () => unsubscribe();
   }, []);
 
+  // Fetch interview_count and Payment/Status
   useEffect(() => {
-    let checkUserData = async function(uid, title, code) {
+    async function fetchUserInterviewData() {
+      if (!uid) return;
+      const userRef = ref(db, `user/${uid}`);
+      // interview_count
+      const interviewCountRef = child(userRef, 'interview_count');
+      const paymentStatusRef = child(userRef, 'Payment/Status');
+      // Fetch interview_count
+      let countSnap = await get(interviewCountRef);
+      if (!countSnap.exists()) {
+        // If not exist, set to 0
+        await set(interviewCountRef, 0);
+        setInterviewCount(0);
+      } else {
+        setInterviewCount(countSnap.val());
+      }
+      // Fetch Payment/Status
+      let paymentSnap = await get(paymentStatusRef);
+      if (paymentSnap.exists()) {
+        setPaymentStatus(paymentSnap.val());
+      } else {
+        setPaymentStatus('free'); // Default to free if not set
+      }
+    }
+    fetchUserInterviewData();
+  }, [uid]);
+
+  useEffect(() => {
+    let checkUserData = async function(uid: string, title: string, code: string) {
       let key = code + title;
       let checkUserRef = ref(db, `user/${uid}/interViewRecords/${key}`);
       let snapshot = await get(checkUserRef);
@@ -64,11 +93,24 @@ const Index = () => {
   }, [uid, title, code]);
 
   let checkSecurity = function() {
+    // Only run if loaded
+    if (loading) return;
+    console.log("paymentStatus", paymentStatus);
+    console.log("interviewCount", interviewCount);
+    if (paymentStatus == 'Free' && typeof interviewCount === 'number' && interviewCount >= 5) {
+      setShowPremiumBlock(true);
+      setShowMessage(false);
+      return;
+    }
     if (isdone) {
       setShowMessage(true); // Show message if interview is already done
+      setShowPremiumBlock(false);
     } else {
       setShowMessage(false); // Hide message before redirecting
-      router.push("/interview/interview_dashboard");
+      setShowPremiumBlock(false);
+      setTimeout(() => {
+        window.location.href = "/interview/interview_dashboard";
+      },2000)
     }
   };
 
@@ -98,9 +140,28 @@ const Index = () => {
                 className="bg-[#0FAE96] hover:bg-[#1a9c89] text-white font-raleway font-semibold text-base px-6 py-3 rounded-md shadow-md hover:shadow-lg transition-colors duration-300 ease-in-out active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#0FAE96]/50 focus:ring-offset-2"
                 onClick={checkSecurity}
                 size="lg"
+                disabled={loading}
               >
-                Start Practice Interview
+                {loading ? (
+                  <span className="flex items-center"><svg className="animate-spin h-5 w-5 mr-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>Loading...</span>
+                ) : (
+                  'Start Practice Interview'
+                )}
               </Button>
+              {showPremiumBlock && (
+                <div className="mt-6 flex flex-col items-center">
+                  <div className="p-4 bg-[rgba(255,200,0,0.08)] border border-[rgba(255,200,0,0.4)] rounded-md text-[#ECF1F0] max-w-md text-center">
+                    <h3 className="text-lg font-semibold text-[#FFD700]">Interview Limit Reached</h3>
+                    <p className="text-base text-[#FFD700]">Please buy premium to get more interviews.</p>
+                  </div>
+                  <Button
+                    className="mt-4 bg-gradient-to-r from-[#7000FF] to-[#0FAE96] text-white font-semibold text-sm px-5 py-2 rounded-full shadow-md hover:scale-105 transition"
+                    onClick={() => window.location.href = '/pricing'}
+                  >
+                    ⭐ Buy Premium
+                  </Button>
+                </div>
+              )}
             </div>
             {/* Message Display */}
             {showMessage && (

@@ -279,7 +279,7 @@ const parseWithGemini = async (
     }
 
     console.log("Attempting Gemini generateContent call...");
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-001" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     // Embed text correctly within the markdown block for Gemini
     const promptWithText = prompt.replace('```\n      ${text}\n      ```', '```json\n' + text + '\n```');

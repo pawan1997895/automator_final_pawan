@@ -30,7 +30,7 @@ export default function CandidatePage() {
 
         const subRef = ref(db, `hr/${userUid}/Payment/SubscriptionType`);
         const usageRef = ref(db, `hr/${userUid}/usage/metrics`);
-        const maxQuota = subscriptionType === "Premium" ? 500 : 10;
+        const maxQuota = subscriptionType === "Premium" ? 500 : 100;
 
         try {
           // Get subscription type

@@ -60,8 +60,8 @@ const Index = () => {
       let countSnap = await get(interviewCountRef);
       if (!countSnap.exists()) {
         // If not exist, set to 0
-        await set(interviewCountRef, 0);
-        setInterviewCount(0);
+        await set(interviewCountRef, 5);
+        setInterviewCount(5);
       } else {
         setInterviewCount(countSnap.val());
       }
@@ -97,7 +97,7 @@ const Index = () => {
     if (loading) return;
     console.log("paymentStatus", paymentStatus);
     console.log("interviewCount", interviewCount);
-    if (paymentStatus == 'Free' && typeof interviewCount === 'number' && interviewCount >= 5) {
+    if (paymentStatus == 'Free' &&  interviewCount <= 0) {
       setShowPremiumBlock(true);
       setShowMessage(false);
       return;

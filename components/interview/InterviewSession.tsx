@@ -375,7 +375,7 @@ const InterviewSession: React.FC<InterviewSessionProps> = ({
   const increaseInterviewCount = async () => {
     const userInterviewRef = ref(db, `user/${uid}`);
     await update(userInterviewRef, {
-      interview_count: interviewCount + 1
+      interview_count: interviewCount -1 
     });
   }
 

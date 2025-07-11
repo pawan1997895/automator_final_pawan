@@ -3,6 +3,7 @@ import { useAppContext } from "@/context/AppContext";
 import PhaseCard from "./PhaseCard";
 import SkillGapSummary from "./SkillGapSummary";
 import Milestones from "./Milestones";
+import PremiumCard from "./PremiumCard";
 import { Sparkles, Trash2 } from "lucide-react";
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -142,6 +143,7 @@ const Dashboard = () => {
           </div>
 
           <div className="space-y-6">
+            <PremiumCard />
             <SkillGapSummary />
             <Milestones />
             <button

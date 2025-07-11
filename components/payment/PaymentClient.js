@@ -178,7 +178,7 @@ const PaymentClient = () => {
           const userPaymentRef = ref(db, `user/${currentUser}/Payment`);
           const hrPaymentRef = ref(db, `hr/${currentUser}/Payment`);
           const hrmetricsRef = ref(db, `hr/${currentUser}/usage/metrics`);
-          const userInterviewRef = ref(db,`hr/${currentUser}`)
+          const userInterviewRef = ref(db,`user/${currentUser}`)
           if (section_for === "hr") {
             try {
               // Validate input variables
@@ -226,7 +226,7 @@ const PaymentClient = () => {
                 SubscriptionType: "Premium"
               });
             
-              await set(userInterviewRef, {
+              await update(userInterviewRef, {
                 interview_count: 100
               });
             

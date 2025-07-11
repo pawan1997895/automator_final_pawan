@@ -452,6 +452,7 @@ interface AppContextProps {
   updateVideoProgress: (skillId: string, videoId: string, progress: number) => void;
   completeVideo: (skillId: string, videoId: string) => void;
   completeSkill: (skillId: string) => void;
+  resetState: () => Promise<void>;
 }
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);

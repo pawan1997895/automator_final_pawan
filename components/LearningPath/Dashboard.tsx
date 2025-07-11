@@ -5,11 +5,13 @@ import SkillGapSummary from "./SkillGapSummary";
 import Milestones from "./Milestones";
 import PremiumCard from "./PremiumCard";
 import { Sparkles, Trash2 } from "lucide-react";
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getAuth } from 'firebase/auth';
 import { deleteSkillsDataFromFirebase } from '@/services/firebaseService';
 import { onAuthStateChanged } from "firebase/auth";
+import { getDatabase, ref, get, child } from 'firebase/database';
+import app from '@/firebase/config';
 import { toast } from "react-toastify";
 
 
@@ -19,12 +21,27 @@ const Dashboard = () => {
   const router = useRouter();
   const auth = getAuth();
   const { resetState } = useAppContext();
+  const [isPremium, setIsPremium] = useState(false);
+  const [checkedPremium, setCheckedPremium] = useState(false);
 
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser) {
-        // console.log("User signed in:", currentUser);
+        // Check premium status
+        try {
+          const db = getDatabase(app);
+          const paymentStatusRef = ref(db, `user/${currentUser.uid}/Payment/Status`);
+          const paymentSnap = await get(paymentStatusRef);
+          if (paymentSnap.exists() && paymentSnap.val() === 'Premium') {
+            setIsPremium(true);
+          } else {
+            setIsPremium(false);
+          }
+        } catch (e) {
+          setIsPremium(false);
+        }
+        setCheckedPremium(true);
       } else {
         toast.error("You need to be signed in to access this page!");
         setTimeout(() => {
@@ -71,7 +88,7 @@ const Dashboard = () => {
     return null;
   }
 
-  if (isLoading) {
+  if (isLoading || !checkedPremium) {
     return (
       <div className="flex flex-col bg-[#11011E]">
         <div className="animate-slide-in px-4 sm:px-6 lg:px-8 py-8">
@@ -143,7 +160,7 @@ const Dashboard = () => {
           </div>
 
           <div className="space-y-6">
-            <PremiumCard />
+            {!isPremium && <PremiumCard />}
             <SkillGapSummary />
             <Milestones />
             <button

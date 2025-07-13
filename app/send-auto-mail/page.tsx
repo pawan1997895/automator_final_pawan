@@ -345,6 +345,7 @@ const Page = () => {
   }, [userEmail]);
 
   // Step 9: Handle email data from extension and localStorage
+ 
   useEffect(() => {
     if (emailLimitReached) return;
 
@@ -370,7 +371,8 @@ const Page = () => {
       console.log("Received jobs from extension:", jobs);
 
       const filteredJobs = jobs.filter((job: any) => job.email !== "Not found");
-      localStorage.setItem("companies", JSON.stringify(filteredJobs));
+      // localStorage.setItem("companies", JSON.stringify(filteredJobs));
+       localStorage.setItem("companies", JSON.stringify(filteredJobs));
       setCompanies(filteredJobs);
 
       if (filteredJobs.length > 0) {

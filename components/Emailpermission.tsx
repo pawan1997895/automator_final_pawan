@@ -65,7 +65,7 @@ const EmailPermission = () => {
       setIsGranted(true);
       localStorage.setItem("emailPermissionGranted", "true");
       localStorage.setItem("emailVerified", "true");
-      window.location.href = "https://jobemailsending-hrjd6kih3q-uc.a.run.app/auth/google";
+      window.location.href = " https://jobemailsending-hrjd6kih3q-uc.a.run.app/auth/google";
     } catch (error) {
       console.error("Error granting email access:", error);
       setIsGranted(false);

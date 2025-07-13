@@ -9,15 +9,17 @@ import { onAuthStateChanged } from "firebase/auth";
 import { getDatabase, ref, get } from "firebase/database";
 import defaultProfileImage from "../../public/images/profile.jpeg";
 import { FaUser, FaCog, FaCrown } from "react-icons/fa";
+import type { User } from "firebase/auth";
+import type { StaticImageData } from "next/image";
 
 const Navbar = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
-  const [isLogin, setIsLogin] = useState(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [isLogin, setIsLogin] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
   const [isPremium, setIsPremium] = useState(false);
-  const [profilePhoto, setProfilePhoto] = useState(defaultProfileImage);
+  const [profilePhoto, setProfilePhoto] = useState<string | StaticImageData>(defaultProfileImage);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const db = getDatabase(app);
 
@@ -87,7 +89,7 @@ const Navbar = () => {
     setIsProfileMenuOpen(false);
   }, [pathname]);
 
-  const isActive = (path) => pathname === path;
+  const isActive = (path: string) => pathname === path;
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const toggleProfileMenu = () => setIsProfileMenuOpen((prev) => !prev);
 
@@ -100,39 +102,134 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 w-full bg-gradient-to-r from-[#11011E] to-[#2A0A3A] text-white py-4 px-6 sm:px-12 flex items-center justify-between z-50 shadow-lg shadow-[#ffffff]/20">
-      <div className="flex items-center">
+    <nav className="fixed top-0 left-0 w-full bg-gradient-to-r from-[#11011E] to-[#2A0A3A] text-white py-2 px-4 sm:px-10 flex items-center z-50 shadow-lg shadow-[#ffffff]/20" style={{ minHeight: "56px" }}>
+      {/* Left: Logo (square, no app name) */}
+      <div className="flex items-center flex-shrink-0">
         <Link href="/hr">
-        <Image
-          src="/images/company_logo.png"
-          alt="Logo"
-          width={50}
-          height={50}
-          className="animate-[logoFade_0.5s_ease-in-out] hover:scale-105 transition-transform duration-200"
-        />
+          <Image
+            src="/images/company_logo.png"
+            alt="Logo"
+            width={38}
+            height={38}
+            className="hover:scale-105 transition-transform duration-200"
+          />
         </Link>
       </div>
-
-      <ul className="hidden sm:flex space-x-8 text-sm sm:text-base">
-        {[
-          { label: "Home", path: "/hr" },
-          { label: "Parse Resume", path: "/hr/resumeUpload" },
-          { label: "About", path: "/hr/aboutUs" },
-          { label: "Policy", path: "/hr/policy" },
-          { label: "For Candidates", path: "/" },
-        ].map((item) => (
-          <li
-            key={item.path}
-            className={`${
-              isActive(item.path)
-                ? "text-[#0FAE96] border-b-2 border-[#0FAE96]"
-                : "hover:text-[#0FAE96] hover:bg-[#0FAE96]/20"
-            } px-2 py-1 rounded-md transition duration-200 transform hover:scale-105`}
-          >
-            <Link href={item.path}>{item.label}</Link>
+      {/* Spacer to push menu to the right */}
+      <div className="flex-1" />
+      {/* Right: Menu + Profile/Buttons */}
+      <div className="flex items-center space-x-2 sm:space-x-4">
+        <ul className="hidden sm:flex space-x-7 text-sm sm:text-base font-medium items-center">
+          {[
+            { label: "Home", path: "/hr" },
+            { label: "Parse Resume", path: "/hr/resumeUpload" },
+            { label: "About", path: "/hr/aboutUs" },
+            { label: "Privacy Policy", path: "/hr/policy" },
+          ].map((item) => (
+            <li
+              key={item.path}
+              className={`px-2 py-1 rounded-md transition duration-200 transform hover:scale-105
+                ${isActive(item.path)
+                  ? "text-[#0FAE96] border-b-2 border-[#0FAE96] pb-1"
+                  : "hover:text-[#0FAE96] hover:bg-[#0FAE96]/20"}
+              `}
+            >
+              <Link href={item.path}>{item.label}</Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/">
+              <button className="ml-2 bg-[#23272F] text-white px-4 py-1.5 rounded-full font-semibold shadow-sm border border-[#23272F] hover:bg-[#0FAE96] hover:text-black transition duration-200 text-xs sm:text-sm">
+                Switch Candidate
+              </button>
+            </Link>
           </li>
-        ))}
-      </ul>
+        </ul>
+        {/* Profile/Buttons */}
+        {isLogin ? (
+          <div className="relative flex items-center space-x-2">
+            <div className="relative">
+              <Image
+                src={profilePhoto}
+                alt="User Profile"
+                width={36}
+                height={36}
+                className={`rounded-full object-cover transition-transform duration-200 cursor-pointer ${
+                  isPremium ? "border-2 border-yellow-400" : "border-2 border-gray-300"
+                }`}
+                style={{ borderRadius: '50%', objectFit: 'cover', width: '36px', height: '36px' }}
+                onClick={toggleProfileMenu}
+              />
+              {isPremium && (
+                <FaCrown
+                  className="absolute top-0 right-0 w-4 h-4 text-yellow-400 transform translate-x-1/2 -translate-y-1/2"
+                  onClick={toggleProfileMenu}
+                />
+              )}
+            </div>
+            {isProfileMenuOpen && (
+              <div className="absolute top-12 right-0 bg-[#2A0A3A] rounded-md shadow-lg py-2 w-40 z-50">
+                <button
+                  onClick={toggleProfileMenu}
+                  className="absolute top-2 right-2 text-white hover:text-red-500 transition-colors duration-200"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+                <ul className="space-y-1">
+                  <li>
+                    <Link
+                      href="/hr/profile"
+                      className="flex items-center space-x-2 text-white hover:text-[#0FAE96] hover:bg-[#0FAE96]/20 px-4 py-2 rounded-md transition duration-200"
+                      onClick={() => setIsProfileMenuOpen(false)}
+                    >
+                      <FaUser className="w-4 h-4" />
+                      <span>Profile</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <button
+                      onClick={() => {
+                        handleSettings();
+                        setIsProfileMenuOpen(false);
+                      }}
+                      className="flex items-center space-x-2 text-white hover:text-[#0FAE96] hover:bg-[#0FAE96]/20 px-4 py-2 rounded-md transition duration-200 w-full text-left"
+                    >
+                      <FaCog className="w-4 h-4" />
+                      <span>Settings</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <Link href="/hr/login">
+              <button className="text-xs sm:text-sm text-white hover:text-[#0FAE96] hover:bg-[#0FAE96]/20 px-2 py-1 rounded-md transform transition duration-200 hover:scale-105">
+                Login
+              </button>
+            </Link>
+            <Link href="/hr/signUp">
+              <button className="bg-[#0FAE96] text-black px-4 py-1.5 rounded-full hover:bg-[#0FAE96]/80 transform transition duration-200 hover:scale-105 text-xs sm:text-sm font-semibold">
+                Sign Up
+              </button>
+            </Link>
+          </>
+        )}
+      </div>
 
       <div className="sm:hidden flex items-center">
         <button
@@ -285,92 +382,6 @@ const Navbar = () => {
             </li>
           )}
         </ul>
-      </div>
-
-      <div className="hidden sm:flex items-center space-x-4">
-        {isLogin ? (
-          <div className="relative flex items-center space-x-2">
-            <div className="relative">
-              <Image
-                src={profilePhoto}
-                alt="User Profile"
-                width={40}
-                height={40}
-                className={`rounded-full object-cover ${
-                  isPremium ? "border-2 border-yellow-400" : "border-2 border-gray-300"
-                } hover:scale-110 transition-transform duration-200 cursor-pointer`}
-                style={{ borderRadius: '50%', objectFit: 'cover', width: '40px', height: '40px' }}
-                onClick={toggleProfileMenu}
-              />
-              {isPremium && (
-                <FaCrown
-                  className="absolute top-0 right-0 w-4 h-4 text-yellow-400 transform translate-x-1/2 -translate-y-1/2"
-                  onClick={toggleProfileMenu}
-                />
-              )}
-            </div>
-            {isProfileMenuOpen && (
-              <div className="absolute top-12 right-0 bg-[#2A0A3A] rounded-md shadow-lg py-2 w-40 z-50">
-                <button
-                  onClick={toggleProfileMenu}
-                  className="absolute top-2 right-2 text-white hover:text-red-500 transition-colors duration-200"
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-                <ul className="space-y-1">
-                  <li>
-                    <Link
-                      href="/hr/profile"
-                      className="flex items-center space-x-2 text-white hover:text-[#0FAE96] hover:bg-[#0FAE96]/20 px-4 py-2 rounded-md transition duration-200"
-                      onClick={() => setIsProfileMenuOpen(false)}
-                    >
-                      <FaUser className="w-4 h-4" />
-                      <span>Profile</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <button
-                      onClick={() => {
-                        handleSettings();
-                        setIsProfileMenuOpen(false);
-                      }}
-                      className="flex items-center space-x-2 text-white hover:text-[#0FAE96] hover:bg-[#0FAE96]/20 px-4 py-2 rounded-md transition duration-200 w-full text-left"
-                    >
-                      <FaCog className="w-4 h-4" />
-                      <span>Settings</span>
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            )}
-          </div>
-        ) : (
-          <>
-            <Link href="/hr/login">
-              <button className="text-sm sm:text-base text-white hover:text-[#0FAE96] hover:bg-[#0FAE96]/20 px-2 py-1 rounded-md transform transition duration-200 hover:scale-105">
-                Login
-              </button>
-            </Link>
-            <Link href="/hr/signUp">
-              <button className="bg-[#0FAE96] text-black px-4 py-2 rounded-md hover:bg-[#0FAE96]/80 transform transition duration-200 hover:scale-105 text-sm sm:text-base">
-                Sign Up
-              </button>
-            </Link>
-          </>
-        )}
       </div>
     </nav>
   );

@@ -116,7 +116,7 @@ const Page = () => {
     const checkAuthStatus = async () => {
       try {
         const response = await fetch(
-          `https://jobemailsending-hrjd6kih3q-uc.a.run.app/check-auth?email=${encodeURIComponent(userEmail)}`
+          `https://send-auto-email-user-render.onrender.com/check-auth?email=${encodeURIComponent(userEmail)}`
         );
         const data = await response.json();
         if (!response.ok || !data.authenticated) {
@@ -188,7 +188,7 @@ const Page = () => {
     }
 
     try {
-      const response = await fetch("https://jobemailsending-hrjd6kih3q-uc.a.run.app/send-job-application", {
+      const response = await fetch("https://send-auto-email-user-render.onrender.com/send-job-application", {
         method: "POST",
         body: JSON.stringify({
           sender_email: userEmail,

@@ -271,7 +271,7 @@ const handleSendEmail = useCallback(async () => {
       let demoResponse;
       while (attempts > 0) {
         try {
-          demoResponse = await fetch("https://email-sending-hr.onrender.com/send-job-application", {
+          demoResponse = await fetch(" https://email-sending-hr.onrender.com/send-job-application", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -506,8 +506,13 @@ const handleEmailSubmit = async () => {
         </button>
         <button
           onClick={handleSendEmail}
-          className="inline-flex items-center px-4 py-2 gap-2 rounded-md text-sm font-raleway font-semibold bg-[#0FAE96] text-white cursor-pointer shadow-md transition duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0FAE96]"
-          disabled={isEmailButtonLoading}
+          className={`inline-flex items-center px-4 py-2 gap-2 rounded-md text-sm font-raleway font-semibold shadow-md transition duration-200 focus:outline-none ${
+            !email || isEmailButtonLoading
+              ? "bg-gray-500 text-gray-300 cursor-not-allowed"
+              : "bg-[#0FAE96] text-white cursor-pointer hover:scale-105 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0FAE96]"
+          }`}
+          disabled={!email || isEmailButtonLoading}
+          title={!email ? "Email not configured. Please set up your email first." : ""}
         >
           {isEmailButtonLoading ? (
             <div className="flex items-center gap-2">
@@ -533,6 +538,8 @@ const handleEmailSubmit = async () => {
               </svg>
               Processing...
             </div>
+          ) : !email ? (
+            "Email Not Configured"
           ) : (
             "Send Auto Email"
           )}

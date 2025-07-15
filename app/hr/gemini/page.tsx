@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import app from "@/firebase/config";
 import { toast } from "react-toastify";
-import { getDatabase, ref, update } from "firebase/database";
+import { getDatabase, ref, update,get } from "firebase/database";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
@@ -13,6 +13,8 @@ import { KeyRound, ExternalLink, Loader2 } from 'lucide-react';
 const GeminiPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [geminiKey, setGeminiKey] = useState<string>("");
+  const [uid,setUid] = useState<string>("");
+  const [name,setName] = useState<string>("");
   const db = getDatabase(app);
   const router = useRouter();
 
@@ -20,6 +22,15 @@ const GeminiPage: React.FC = () => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         console.log("User signed in:", currentUser);
+        console.log("email", currentUser.email);
+       
+        setUid(currentUser.uid);
+        // console.log("name",currentUser.displayName)
+        if(currentUser.displayName){
+          setName(currentUser.displayName)
+        }else{
+        getFullName(currentUser.uid);
+        }
       } else {
         toast.error("You need to be signed in to upload your Gemini key!");
         window.location.href = "/hr/login";
@@ -28,6 +39,15 @@ const GeminiPage: React.FC = () => {
 
     return () => unsubscribe();
   }, []);
+
+  //Get full name form user database 
+  const getFullName = async (userId: string) => {
+    const userRef = ref(db, `hr/${userId}`);
+    const userSnapshot = await get(userRef);
+    const userData = userSnapshot.val();
+    let name = userData.fname + " " + userData.lname;
+    setName(name);
+  }
 
   const submitHandler = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,7 +64,7 @@ const GeminiPage: React.FC = () => {
     const paymentRef = ref(db, `hr/${userId}/Payment`);
 
     const genAI = new GoogleGenerativeAI(geminiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
     const prompt = "Write a story about an AI and magic";
 
     try {
@@ -73,6 +93,10 @@ const GeminiPage: React.FC = () => {
             Start_Date: currentDate,
             SubscriptionType: "Free",
           }).catch((err) => console.error("Error updating payment details:", err)),
+          update(userRef, {
+            name: name,
+            email: auth.currentUser.email,
+          }).catch((err) => console.error("Error updating user details:", err)),
         ]);
 
       }

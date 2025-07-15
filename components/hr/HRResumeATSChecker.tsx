@@ -105,7 +105,7 @@ const ResumeATSChecker = () => {
                 <span className="inline-block px-3 py-1 bg-[#0FAE96] bg-opacity-10 rounded-full text-[#0FAE96] text-xs font-medium mb-2">
                 Free Setup
                 </span>
-                <h4 className="text-lg font-semibold text-white">Parse resumes 10x faster</h4>
+                <h4 className="text-lg font-semibold text-white">Short-list resumes 10x faster</h4>
               </div>
 
               <button

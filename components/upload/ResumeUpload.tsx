@@ -499,7 +499,7 @@ export default function ResumeUpload({
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                     ></path>
                   </svg>
-                  Parsing Resumes...
+                  Short-listing Resumes...
                 </div>
               ) : (
                 <>
@@ -516,7 +516,7 @@ export default function ResumeUpload({
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
-                  Parse Resumes
+                  Short-list Resumes
                 </>
               )}
             </button>

@@ -122,7 +122,7 @@ const Navbar = () => {
         <ul className="hidden sm:flex space-x-7 text-sm sm:text-base font-medium items-center">
           {[
             { label: "Home", path: "/hr" },
-            { label: "Parse Resume", path: "/hr/resumeUpload" },
+            { label: "Short-list Resume", path: "/hr/resumeUpload" },
             { label: "About", path: "/hr/aboutUs" },
             { label: "Privacy Policy", path: "/hr/policy" },
           ].map((item) => (
@@ -274,7 +274,7 @@ const Navbar = () => {
         <ul className="space-y-6 text-base">
           {[
             { label: "Home", path: "/hr" },
-            { label: "Parse Resume", path: "/hr/resumeUpload" },
+            { label: "Short-list Resume", path: "/hr/resumeUpload" },
             { label: "About", path: "/hr/aboutUs" },
             { label: "Contact Us", path: "/hr/contactUs" },
             { label: "For Candidates", path: "/" },

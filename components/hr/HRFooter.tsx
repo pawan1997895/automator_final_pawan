@@ -97,9 +97,9 @@ const Footer = () => {
 
                 {section === "Actions" &&
                   [
-                    { name: "Parse resumes", path: "/hr/resumeUpload" },
+                    { name: "Short-list resumes", path: "/hr/resumeUpload" },
                     { name: "One-Click Download", path: "/hr/resumeUpload" },
-                    { name: "Automated Outreach", path: "/hr/resumeUpload" },
+                    { name: "Automated Outreach", path: "/hr/hrEmail" },
                   ].map((item) => (
                     <FooterLink key={item.name} href={item.path} text={item.name} />
                   ))}

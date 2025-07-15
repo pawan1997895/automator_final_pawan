@@ -110,7 +110,7 @@ const HowItWorks = () => {
     title: "🧠 Human-Precision Parsing",
     description:
       "AI reads each resume like an expert recruiter, outputs match percentage (>98 % accuracy).",
-    buttonText: "Analyze Resumes",
+    buttonText: "Short-list Resumes",
     buttonLink: "https://www.jobformautomator.com/hr/resumeUpload",
     videoId: "vSvcGE8_VHo",
     thumbnail: "/images/parse.jpeg",

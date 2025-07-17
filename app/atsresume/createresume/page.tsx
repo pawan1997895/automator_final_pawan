@@ -215,7 +215,7 @@ Return the updated resume in JSON format ensuring all key names, structures, and
 
     try {
       const model = geminiClient.getGenerativeModel({
-        model: "gemini-2.5-flash-preview-04-17",
+        model: "gemini-2.0-flash",
       });
       const response = await model.generateContent(prompt);
       const textResponse =

@@ -20,6 +20,7 @@ const ResumeATSChecker = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
+        // console.log(entries);
         if (entries[0].isIntersecting) {
           setIsInView(true);
 

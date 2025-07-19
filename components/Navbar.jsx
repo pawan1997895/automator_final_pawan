@@ -273,8 +273,7 @@ const Navbar = () => {
             { label: "Home", path: "/" },
             { label: "Referral", path: "/referral" },
             { label: "Skills", path: "/course/jobdescription" },
-            { label: "ATS Resume", path: "/atsresume" },
-            { label: "For Recruiters", path: "/hr" },
+            { label: "privacy policy", path: "/policy" },
           ].map((item) => (
             <li
               key={item.path}
@@ -292,6 +291,13 @@ const Navbar = () => {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/hr" onClick={() => setIsMenuOpen(false)}>
+              <button className="bg-[#23272F] text-white px-4 py-1.5 rounded-full font-semibold shadow-sm border border-[#23272F] hover:bg-[#0FAE96] hover:text-black transition duration-200 text-sm">
+                Switch to Recruiter
+              </button>
+            </Link>
+          </li>
           {isLogin ? (
             <li className="flex items-center space-x-2">
               <div className="relative">

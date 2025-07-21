@@ -31,6 +31,7 @@ export default function CandidatesPage() {
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [failedFiles, setFailedFiles] = useState<string[]>([]);
   const [premium,setPremium] = useState(false)
+  const [isDownloading, setIsDownloading] = useState(false);
   const db = getDatabase(app);
 
   const filteredCandidates = useCandidateStore((state) => state.filteredCandidates);
@@ -191,9 +192,83 @@ useEffect(() => {
     return () => debouncedSave.cancel();
   }, [uid, jobTitle]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (selectedCandidate?.resumeUrl) {
-      window.open(selectedCandidate.resumeUrl, "_blank", "noopener,noreferrer");
+      setIsDownloading(true);
+      try {
+        // Show loading state
+        toast.info("Downloading resume...");
+        
+        // Create a clean filename using candidate name
+        let cleanName = selectedCandidate.name
+          .replace(/[^a-zA-Z0-9\s]/g, '') // Remove special characters
+          .replace(/\s+/g, ' ') // Keep single spaces
+          .trim();
+        
+        // Handle edge cases
+        if (!cleanName) {
+          cleanName = 'Candidate';
+        } else if (cleanName.length > 50) {
+          cleanName = cleanName.substring(0, 50); // Limit length
+        }
+        
+        // Use proxy API to fetch the resume (bypasses CORS)
+        const response = await fetch('/api/download-resume', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            resumeUrl: selectedCandidate.resumeUrl,
+            candidateName: selectedCandidate.name,
+          }),
+        });
+        
+        if (!response.ok) {
+          throw new Error(`Failed to fetch resume: ${response.statusText}`);
+        }
+        
+        // Get the file blob
+        const blob = await response.blob();
+        
+        // Determine file extension from content type or URL
+        let fileExtension = '.pdf'; // Default to PDF
+        const contentType = response.headers.get('content-type');
+        if (contentType) {
+          if (contentType.includes('docx')) fileExtension = '.docx';
+          else if (contentType.includes('doc')) fileExtension = '.doc';
+          else if (contentType.includes('txt')) fileExtension = '.txt';
+          else if (contentType.includes('rtf')) fileExtension = '.rtf';
+        } else {
+          // Try to extract extension from URL as fallback
+          const urlPath = selectedCandidate.resumeUrl.split('/').pop() || '';
+          const urlExtension = urlPath.split('.').pop()?.toLowerCase();
+          if (urlExtension && ['pdf', 'docx', 'doc', 'txt', 'rtf'].includes(urlExtension)) {
+            fileExtension = `.${urlExtension}`;
+          }
+        }
+        
+        // Create download link with candidate name
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${cleanName}${fileExtension}`;
+        console.log(`Downloading file as: ${cleanName}${fileExtension}`);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        toast.success("Resume downloaded successfully!");
+      } catch (error) {
+        console.error("Error downloading resume:", error);
+        toast.error("Failed to download resume. Please try again.");
+        
+        // Fallback to opening in new tab if download fails
+        window.open(selectedCandidate.resumeUrl, "_blank", "noopener,noreferrer");
+      } finally {
+        setIsDownloading(false);
+      }
     }
   };
 const handleDownloadDetails = () => {
@@ -660,10 +735,41 @@ const handleEmailSubmit = async () => {
                 <p className="text-2xl font-semibold font-raleway text-[#ECF1F0]">Resume</p>
                 <button
                   onClick={handleDownload}
-                  className="bg-[#0FAE96] text-white font-raleway font-semibold text-base px-6 py-3 rounded-md transition duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0FAE96] inline-flex items-center gap-2"
+                  disabled={isDownloading}
+                  className={`font-raleway font-semibold text-base px-6 py-3 rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0FAE96] inline-flex items-center gap-2 ${
+                    isDownloading
+                      ? "bg-gray-500 text-gray-300 cursor-not-allowed"
+                      : "bg-[#0FAE96] text-white hover:scale-105"
+                  }`}
                   aria-label="Download resume"
                 >
-                  Download Resume
+                  {isDownloading ? (
+                    <div className="flex items-center gap-2">
+                      <svg
+                        className="animate-spin h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      Downloading...
+                    </div>
+                  ) : (
+                    "Download Resume"
+                  )}
                 </button>
               </div>
               <div className="w-full overflow-hidden border border-[rgba(255,255,255,0.05)] rounded-xl shadow-lg bg-[rgba(255,255,255,0.02)] h-[400px] sm:h-[500px] lg:h-[calc(100vh-300px)]">

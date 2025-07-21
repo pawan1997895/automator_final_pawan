@@ -11,6 +11,7 @@ const PricingSection = () => {
   const [country_name, setCountryname] = useState("");
   const [error, setError] = useState(null);
   const [uid, setUid] = useState("");
+  const [manualSelect, setManualSelect] = useState(false);
   const db = getDatabase(app)
 
 
@@ -29,26 +30,45 @@ const PricingSection = () => {
   }, [auth]);
 
   useEffect(() => {
-    // Fetch user location data client-side
-    fetch("https://geolocation-db.com/json/")
-      .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch location");
-        return response.json();
-      })
-      .then((data) => {
-        console.log("Client location data:", data);
-        const countryCode = data.country_code || "US";
-        setCountry(countryCode);
-        setCountryname(data.country_name || "Unknown");
-        setCurrency(countryCode === "IN" ? "INR" : "USD");
-      })
-      .catch((err) => {
-        console.error("Client location error:", err);
-        setError("Unable to detect location, defaulting to USD");
-        setCountry("US");
-        setCountryname("United States");
-        setCurrency("USD");
-      });
+    const fetchLocation = async () => {
+      try {
+        // Try primary API
+        let response = await fetch("https://geolocation-db.com/json/");
+        if (!response.ok) throw new Error("Primary API failed");
+        let data = await response.json();
+        console.log("data",data.country_code)
+        if (data && data.country_code) {
+          setCountry(data.country_code);
+          setCountryname(data.country_name || "Unknown");
+          setCurrency(data.country_code === "IN" ? "INR" : "USD");
+          setManualSelect(false);
+          return;
+        }
+        throw new Error("Primary API returned no country");
+      } catch (err1) {
+        try {
+          // Fallback to secondary API
+          let response = await fetch("https://ipapi.co/json/");
+          if (!response.ok) throw new Error("Secondary API failed");
+          let data = await response.json();
+          if (data && data.country_code) {
+            setCountry(data.country_code);
+            setCountryname(data.country_name || "Unknown");
+            setCurrency(data.country_code === "IN" ? "INR" : "USD");
+            setManualSelect(false);
+            return;
+          }
+          throw new Error("Secondary API returned no country");
+        } catch (err2) {
+          setError("Unable to detect location. Please select your country.");
+          setCountry("US");
+          setCountryname("United States");
+          setCurrency("USD");
+          setManualSelect(true);
+        }
+      }
+    };
+    fetchLocation();
   }, []);
 
   useEffect(() => {
@@ -196,6 +216,26 @@ const PricingSection = () => {
         <h2 className="text-3xl sm:text-4xl font-semibold font-raleway mt-6">
           The perfect plan for your job hunt
         </h2>
+        {error && (
+          <div className="my-4">
+            <p className="text-red-400 mb-2">{error}</p>
+            {manualSelect && (
+              <select
+                className="text-black px-2 py-1 rounded"
+                value={country}
+                onChange={e => {
+                  const code = e.target.value;
+                  setCountry(code);
+                  setCurrency(code === "IN" ? "INR" : "USD");
+                  setCountryname(code === "IN" ? "India" : "United States");
+                }}
+              >
+                <option value="US">United States (USD)</option>
+                <option value="IN">India (INR)</option>
+              </select>
+            )}
+          </div>
+        )}
         <p className moving-right-to-left="text-lg sm:text-xl text-[#B6B6B6] mt-3">
           Choose the plan that best supports your job search and unlock more
           powerful features.

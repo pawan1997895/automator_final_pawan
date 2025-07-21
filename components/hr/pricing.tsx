@@ -6,12 +6,51 @@ import app from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/config";
 
+const COUNTRY_OPTIONS = [
+  { code: "IN", name: "India", currency: "INR" },
+  { code: "US", name: "United States", currency: "USD" },
+  // Add more countries/currencies as needed
+];
+
+async function getUserLocation() {
+  // Try geolocation-db
+  try {
+    const res = await fetch("https://geolocation-db.com/json/");
+    if (res.ok) {
+      const data = await res.json();
+      console.log(data.country_code);
+      if (data.country_code) return data;
+    }
+  } catch {}
+  // Fallback: ipapi.co
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    if (res.ok) {
+      const data = await res.json();
+      console.log(data.country_code);
+      if (data.country_code) return data;
+    }
+  } catch {}
+  // Fallback: ipinfo.io
+  try {
+    const res = await fetch("https://ipinfo.io/json");
+    if (res.ok) {
+      const data = await res.json();
+      console.log(data.country);
+      if (data.country) return { country_code: data.country, country_name: data.country };
+    }
+  } catch {}
+  // All failed
+  return null;
+}
+
 const PricingSection = () => {
   const [currency, setCurrency] = useState("");
   const [country, setCountry] = useState("");
   const [country_name, setCountryname] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [uid, setUid] = useState("")
+  const [manualSelect, setManualSelect] = useState(false);
   const db = getDatabase(app)
 
   useEffect(() => {
@@ -22,54 +61,63 @@ const PricingSection = () => {
         setUid(user.uid);
       }
     });
-
     // Cleanup the listener on component unmount
     return () => unsubscribe();
   }, [auth]);
 
   useEffect(() => {
-    // Fetch user location data client-side
-    fetch("https://geolocation-db.com/json/")
-      .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch location");
-        return response.json();
-      })
-      .then((data) => {
-        console.log("Client location data:", data);
-        const countryCode = data.country_code || "US";
-        setCountry(countryCode);
+    // Always try to fetch the user's current location first
+    (async () => {
+      const data = await getUserLocation();
+      if (data && data.country_code) {
+        setCountry(data.country_code);
         setCountryname(data.country_name || "Unknown");
-        setCurrency(countryCode === "IN" ? "INR" : "USD");
-      })
-      .catch((err) => {
-        console.error("Client location error:", err);
-        setError("Unable to detect location, defaulting to USD");
-        setCountry("US");
-        setCountryname("United States");
-        setCurrency("USD");
-      });
+        setCurrency(data.country_code === "IN" ? "INR" : "USD");
+        localStorage.setItem(
+          "userCountryCurrency",
+          JSON.stringify({
+            code: data.country_code,
+            name: data.country_name || "Unknown",
+            currency: data.country_code === "IN" ? "INR" : "USD",
+          })
+        );
+      } else {
+        // If location fetch fails, try to use cached value
+        const cached = localStorage.getItem("userCountryCurrency");
+        if (cached) {
+          try {
+            const { code, name, currency } = JSON.parse(cached);
+            setCountry(code);
+            setCountryname(name);
+            setCurrency(currency);
+          } catch {
+            setError("Unable to detect location. Please select your country.");
+            setManualSelect(true);
+          }
+        } else {
+          setError("Unable to detect location. Please select your country.");
+          setManualSelect(true);
+        }
+      }
+    })();
   }, []);
 
   useEffect(() => {
     console.log("State updated:", { country, country_name, currency, error });
   }, [currency, country, country_name, error]);
 
-
   useEffect(() => {
-    const checkSubscriptionStatus = async (uid) => {
+    const checkSubscriptionStatus = async (uid: string) => {
       try {
         const paymentRef = ref(db, `hr/${uid}/Payment`);
         const snapshot = await get(paymentRef);
-
         if (!snapshot.exists()) {
           return { isPremium: false, paymentData: null };
         }
-
         const paymentData = snapshot.val();
         if (paymentData.Status === "Premium" && paymentData.End_Date) {
           const endDate = new Date(paymentData.End_Date.replace(" ", "T") + "Z");
           const now = new Date();
-
           if (endDate < now) {
             // Downgrade to Free
             await update(paymentRef, {
@@ -80,18 +128,32 @@ const PricingSection = () => {
             return { isPremium: false, paymentData: { ...paymentData, Status: "Free", SubscriptionType: "Free", End_Date: null } };
           }
         }
-
         return { isPremium: paymentData.Status === "Premium", paymentData };
       } catch (error) {
         console.error("Error checking subscription status:", error);
         return { isPremium: false, paymentData: null };
       }
     };
-    checkSubscriptionStatus(uid)
+    if (uid) checkSubscriptionStatus(uid)
   }, [uid])
 
   const formatPrice = (usd: any, inr: any) => {
     return currency === "INR" ? `${inr.toLocaleString("en-IN")}` : `${usd}`;
+  };
+
+  const handleManualSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selected = COUNTRY_OPTIONS.find(opt => opt.code === e.target.value);
+    if (selected) {
+      setCountry(selected.code);
+      setCountryname(selected.name);
+      setCurrency(selected.currency);
+      setManualSelect(false);
+      setError(null);
+      localStorage.setItem(
+        "userCountryCurrency",
+        JSON.stringify({ code: selected.code, name: selected.name, currency: selected.currency })
+      );
+    }
   };
 
   const plans = [
@@ -193,7 +255,23 @@ const PricingSection = () => {
           Choose the plan that best supports your HR recruitment needs and unlock more
           powerful features.
         </p>
-
+        {manualSelect && (
+          <div className="mt-6 flex flex-col items-center">
+            <span className="text-red-500 mb-2">{error}</span>
+            <label htmlFor="country-select" className="mb-2">Select your country:</label>
+            <select
+              id="country-select"
+              className="p-2 rounded border text-black"
+              onChange={handleManualSelect}
+              defaultValue=""
+            >
+              <option value="" disabled>Select country</option>
+              {COUNTRY_OPTIONS.map(opt => (
+                <option key={opt.code} value={opt.code}>{opt.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
         {/* Pricing Cards */}
         <div className="pricing-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
           {plans.map((plan, index) => (

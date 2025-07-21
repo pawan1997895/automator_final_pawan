@@ -230,7 +230,7 @@ const PricingSection = () => {
                   setCountryname(code === "IN" ? "India" : "United States");
                 }}
               >
-                <option value="US">United States (USD)</option>
+                <option value="US">Others(USD)</option>
                 <option value="IN">India (INR)</option>
               </select>
             )}

@@ -8,7 +8,7 @@ import { auth } from "@/firebase/config";
 
 const COUNTRY_OPTIONS = [
   { code: "IN", name: "India", currency: "INR" },
-  { code: "US", name: "United States", currency: "USD" },
+  { code: "US", name: "Others", currency: "USD" },
   // Add more countries/currencies as needed
 ];
 

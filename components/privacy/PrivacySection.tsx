@@ -25,6 +25,16 @@ const PrivacySection = () => {
           </p>
         </section>
 
+        {/* Google Workspace API Data Use Disclosure */}
+        <section className="space-y-6">
+          <h2 className="text-xl sm:text-2xl font-semibold text-white">
+            Google Workspace API Data Use Disclosure
+          </h2>
+          <p className="text-base sm:text-lg text-[#B6B6B6] leading-7">
+            The use of raw or derived user data received from Workspace APIs will adhere to the Google User Data Policy, including the Limited Use requirements.
+          </p>
+        </section>
+
         {/* Information We Collect */}
         <section className="space-y-6">
           <h2 className="text-xl sm:text-2xl font-semibold text-white">
@@ -78,6 +88,9 @@ const PrivacySection = () => {
             <li>
               <strong>Improvement:</strong> To analyze user behavior and feedback to
               improve our extension&apos;s features and user experience.
+            </li>
+            <li>
+              <strong>Promotional and Marketing Purposes:</strong> Information collected from your activity, including  email, phone number, and name, may be used to inform  about our latest updates, offers, and for other promotional or marketing communications, in accordance with applicable laws and your communication preferences.
             </li>
           </ul>
         </section>

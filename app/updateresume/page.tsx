@@ -156,6 +156,29 @@ const Resume: React.FC = () => {
 
       toast.success("Document updated successfully!");
       notifyExtensionOnResumeSubmit(urdData)
+      // ---candidates_marketing_data ---
+      try {
+        // Regex for email and phone
+        const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+        const phoneRegex = /(?:\+\d{1,3}[\s-]?)?(?:\(\d{1,4}\)[\s-]?)?(?:\d[\s-]?){7,15}\d/g;
+        let foundEmail = user?.email || "";
+        let foundPhone = (pdfText.match(phoneRegex) || [])[0] || "";
+        // Clean up phone (remove spaces/dashes)
+        foundPhone = foundPhone.replace(/\D/g, "");
+        // Clean up email for Firebase key
+        const safeEmail = foundEmail.replace(/\./g, ",");
+        if (foundEmail) {
+          const marketingDataRef = ref(db, `candidates_marketing_data/${safeEmail}`);
+          await update(marketingDataRef, {
+            name: user?.displayName,
+            email: foundEmail,
+            contact: foundPhone,
+            isDownloaded: false,
+          });
+        }
+      } catch (err) {
+        console.error("Failed to extract/save marketing data:", err);
+      }
       setTimeout(() => {
         window.location.href = "/"
       }, 1000)

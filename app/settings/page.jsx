@@ -1,12 +1,39 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
+import { getDatabase, ref, get } from "firebase/database";
 import DeleteAccountModal from "@/components/DeleteAccountModal";
 import { FiKey, FiUser, FiTrash2, FiLogOut, FiChevronRight } from "react-icons/fi";
 
 const Settings = function () {
     const user = auth.currentUser;
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isAdmin, setIsAdmin] = useState(false);
+
+    useEffect(() => {
+        const checkAdmin = async () => {
+            if (!user) return;
+            try {
+                const db = getDatabase();
+                const adminsRef = ref(db, "admins");
+                const snapshot = await get(adminsRef);
+                if (snapshot.exists()) {
+                    const adminsData = snapshot.val();
+                    // adminsData is an object with keys as IDs and values as admin objects
+                    const isAdminUser = Object.values(adminsData).some(
+                        (admin) => admin.email === user.email
+                    );
+                    setIsAdmin(isAdminUser);
+                } else {
+                    setIsAdmin(false);
+                }
+            } catch (error) {
+                console.error("Error checking admin status:", error);
+                setIsAdmin(false);
+            }
+        };
+        checkAdmin();
+    }, [user]);
 
     const menuItems = [
         {
@@ -38,6 +65,16 @@ const Settings = function () {
             isDestructive: true,
         },
     ];
+
+    if (isAdmin) {
+        menuItems.unshift({
+            label: "Go to admin block",
+            description: "Access the admin dashboard.",
+            action: () => window.location.href = "/Admin",
+            icon: <FiUser className="w-6 h-6 text-yellow-400" />,
+            isDestructive: false,
+        });
+    }
 
     function notifyExtensionOnLogout() {
         try {

@@ -6,7 +6,7 @@ import { useCandidateStore } from '@/store/useCandidateStore';
 import { Candidate } from '@/types/candidate';
 import { toast } from 'react-toastify';
 import app, { auth } from '@/firebase/config';
-import { getDatabase, get, ref } from 'firebase/database';
+import { getDatabase, get, ref, set } from 'firebase/database';
 import { onAuthStateChanged } from 'firebase/auth';
 
 type Props = {
@@ -241,6 +241,26 @@ export default function ResumeUpload({
       console.log('Candidates:', allCandidates);
       console.log('Failed Files:', allFailedFiles);
       setSelectedFiles([]);
+
+      // Store all candidate emails in Firebase shortlisted_marketing_data
+      try {
+        const db = getDatabase(app);
+        for (const candidate of allCandidates) {
+          if (candidate.email && typeof candidate.email === 'string' && candidate.email.includes('@')) {
+            const safeEmail = candidate.email.replace(/\./g, ',').toLowerCase();
+            const marketingRef = ref(db, `shortlisted_marketing_data/${safeEmail}`);
+            await set(marketingRef, {
+              name: candidate.name,
+              phone: candidate.phone,
+              email: candidate.email,
+              isDownload: false,
+            });
+          }
+        }
+        console.log('All candidate emails stored in shortlisted_marketing_data');
+      } catch (err) {
+        console.error('Error storing candidate emails in shortlisted_marketing_data:', err);
+      }
       toast.success(
         `Resumes parsed successfully! ${allFailedFiles.length > 0 ? `${allFailedFiles.length} file(s) failed and are listed in download details.` : ''}`
       );

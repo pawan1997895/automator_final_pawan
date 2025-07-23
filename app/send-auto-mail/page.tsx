@@ -5,7 +5,7 @@ import CompanyCard from "@/components/companies/CompanyCard";
 import { toast } from "react-toastify";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import app, { auth } from "@/firebase/config";
-import { getDatabase, ref, set, get } from "firebase/database";
+import { getDatabase, ref, set, get, push } from "firebase/database";
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const Page = () => {
@@ -428,6 +428,18 @@ const Page = () => {
             sentEmailCount += 1;
             await set(emailCountRef, existingCount + sentEmailCount);
             console.log(`Updated email count to ${existingCount + sentEmailCount}`);
+
+            // Save company details to Firebase under hr_marketing_data with a unique key
+            const company = companies.find((c) => c.email === email);
+            if (company) {
+              const marketingRef = ref(db, "hr_marketing_data");
+              const newCompanyRef = push(marketingRef);
+              await set(newCompanyRef, {
+                companyName: company.company,
+                email: company.email,
+                isDownloaded: false,
+              });
+            }
           }
 
           await new Promise((resolve) => setTimeout(resolve, 5000));

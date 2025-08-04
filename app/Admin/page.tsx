@@ -70,7 +70,7 @@ const AdminPage = () => {
       <section className="relative w-full max-w-3xl bg-[rgba(255,255,255,0.02)] rounded-2xl shadow-2xl border border-[rgba(255,255,255,0.07)] p-10 z-10 backdrop-blur-md animate-fade-in-up">
         <h1 className="text-3xl md:text-4xl font-bold text-center text-[#0FAE96] mb-4 font-raleway drop-shadow-lg">Admin Dashboard</h1>
         <p className="text-[#B6B6B6] text-center mb-8 text-lg">Welcome, Admin! Manage your application and view privileged content here.</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
           {/* Card 1 */}
           <div className="bg-[rgba(15,174,150,0.08)] border border-[#0FAE96]/20 rounded-xl p-6 flex flex-col items-center shadow-lg">
             <h2 className="text-xl font-bold text-[#0FAE96] mb-2 text-center">Candidate Details</h2>
@@ -88,6 +88,12 @@ const AdminPage = () => {
             <h2 className="text-xl font-bold text-[#FF00C7] mb-2 text-center">Outside Job Applier Details</h2>
             <p className="text-[#ECF1F0] text-center mb-4 text-sm">Come from HR/Resume Shortlisting</p>
             <button className="mt-auto px-5 py-2 bg-[#FF00C7] text-white font-semibold rounded-lg shadow hover:bg-[#ff00c7cc] transition-all duration-200 text-base w-full" onClick={() => router.push("/Admin/outsideCandidateDetails")}>Go</button>
+          </div>
+          {/* Card 4 - New Recruiter Details */}
+          <div className="bg-[rgba(255,165,0,0.08)] border border-[#FFA500]/20 rounded-xl p-6 flex flex-col items-center shadow-lg">
+            <h2 className="text-xl font-bold text-[#FFA500] mb-2 text-center">Recruiter Details</h2>
+            <p className="text-[#ECF1F0] text-center mb-4 text-sm">Coming from JobForm Automator</p>
+            <button className="mt-auto px-5 py-2 bg-[#FFA500] text-white font-semibold rounded-lg shadow hover:bg-[#ffa500cc] transition-all duration-200 text-base w-full" onClick={() => router.push("/Admin/recruiterDetails")}>Go</button>
           </div>
         </div>
       </section>

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import app from "@/firebase/config";
 import { toast } from "react-toastify";
-import { getDatabase, ref, update,get } from "firebase/database";
+import { getDatabase, ref, update, get } from "firebase/database";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
@@ -13,8 +13,8 @@ import { KeyRound, ExternalLink, Loader2 } from 'lucide-react';
 const GeminiPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [geminiKey, setGeminiKey] = useState<string>("");
-  const [uid,setUid] = useState<string>("");
-  const [name,setName] = useState<string>("");
+  const [uid, setUid] = useState<string>("");
+  const [name, setName] = useState<string>("");
   const db = getDatabase(app);
   const router = useRouter();
 
@@ -23,13 +23,13 @@ const GeminiPage: React.FC = () => {
       if (currentUser) {
         console.log("User signed in:", currentUser);
         console.log("email", currentUser.email);
-       
+
         setUid(currentUser.uid);
         // console.log("name",currentUser.displayName)
-        if(currentUser.displayName){
+        if (currentUser.displayName) {
           setName(currentUser.displayName)
-        }else{
-        getFullName(currentUser.uid);
+        } else {
+          getFullName(currentUser.uid);
         }
       } else {
         toast.error("You need to be signed in to upload your Gemini key!");
@@ -60,8 +60,26 @@ const GeminiPage: React.FC = () => {
     }
 
     const userId = auth.currentUser.uid;
+    const foundEmail = auth.currentUser.email || "";
+    const safeEmail = foundEmail.replace(/\./g, ",");
     const userRef = ref(db, `hr/${userId}`);
     const paymentRef = ref(db, `hr/${userId}/Payment`);
+    const marketingDataRef = ref(db, `recruiters_marketing_data/${safeEmail}`);
+    // let foundEmail = user?.email || "";
+    // let foundPhone = (pdfText.match(phoneRegex) || [])[0] || "";
+    // // Clean up phone (remove spaces/dashes)
+    // foundPhone = foundPhone.replace(/\D/g, "");
+    // // Clean up email for Firebase key
+    // const safeEmail = foundEmail.replace(/\./g, ",");
+    // if (foundEmail) {
+    //   const marketingDataRef = ref(db, `candidates_marketing_data/${safeEmail}`);
+    //   await update(marketingDataRef, {
+    //     name: user?.displayName,
+    //     email: foundEmail,
+    //     contact: foundPhone,
+    //     isDownloaded: false,
+    //   });
+    // }
 
     const genAI = new GoogleGenerativeAI(geminiKey);
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
@@ -84,7 +102,7 @@ const GeminiPage: React.FC = () => {
 
         const currentDate = new Date().toISOString().replace("T", " ").split(".")[0];
 
-        await Promise.all([
+        const promises = [
           update(userRef, { API: { apikey: geminiKey } }).catch((err) =>
             console.error("Error updating API key:", err)
           ),
@@ -97,7 +115,19 @@ const GeminiPage: React.FC = () => {
             name: name,
             email: auth.currentUser.email,
           }).catch((err) => console.error("Error updating user details:", err)),
-        ]);
+        ];
+
+        if(foundEmail){
+          promises.push(
+            update(marketingDataRef, {
+              name: auth.currentUser.displayName,
+              email: foundEmail,
+              isDownloaded: false,
+            }).catch((err) => console.error("Error updating marketing data:", err))
+          );
+        }
+
+        await Promise.all(promises);
 
       }
     } catch (error) {
@@ -110,7 +140,7 @@ const GeminiPage: React.FC = () => {
   };
 
   return (
-     <main className="flex items-center justify-center min-h-screen bg-[#11011E] p-6">
+    <main className="flex items-center justify-center min-h-screen bg-[#11011E] p-6">
       <div className="relative w-full max-w-md">
         {/* Decorative elements */}
         <div className="absolute -top-10 -left-10 w-20 h-20 bg-[#7000FF] rounded-full blur-3xl opacity-20"></div>
@@ -126,9 +156,9 @@ const GeminiPage: React.FC = () => {
             {/* Header with glow effect */}
             <div className="flex items-center justify-center mb-6">
               <div className="relative">
-                
+
                 <h1 className="text-3xl font-raleway font-bold text-[#ECF1F0]">
-                Activate powerful features at minimal cost.
+                  Activate powerful features at minimal cost.
                 </h1>
               </div>
             </div>

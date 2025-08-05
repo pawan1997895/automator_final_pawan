@@ -56,7 +56,7 @@ export default function MarketingEmailPage() {
     useEffect(() => {
         const checkBackendConnectivity = async () => {
             try {
-                const response = await fetch('http://localhost:3001/', {
+                const response = await fetch('https://marketing-email-for-candidates.onrender.com/', {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',
@@ -200,7 +200,7 @@ export default function MarketingEmailPage() {
             console.log('Checking authentication for email:', email);
 
             // Use the dedicated auth check endpoint
-            const response = await fetch('http://localhost:3001/check-auth', {
+            const response = await fetch('https://marketing-email-for-candidates.onrender.com/check-auth', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -232,7 +232,7 @@ export default function MarketingEmailPage() {
 
     // Handle OAuth2 authentication
     const handleOAuth2Auth = (email: string) => {
-        const authUrl = `http://localhost:3001/auth/google?state=candidates`;
+        const authUrl = `https://marketing-email-for-candidates.onrender.com/auth/google?state=candidates`;
         console.log('Redirecting to OAuth2:', authUrl);
         window.location.href = authUrl;
     };
@@ -241,7 +241,7 @@ export default function MarketingEmailPage() {
     const checkCampaignStatus = async (id: string) => {
         try {
             setCheckingCampaign(true);
-            const response = await fetch(`http://localhost:3001/campaign-status/${id}`, {
+            const response = await fetch(`https://marketing-email-for-candidates.onrender.com/campaign-status/${id}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -266,7 +266,7 @@ export default function MarketingEmailPage() {
     const loadCampaignHistory = async () => {
         try {
             setLoadingHistory(true);
-            const response = await fetch('http://localhost:3001/campaigns', {
+            const response = await fetch('https://marketing-email-for-candidates.onrender.com/campaigns', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -330,7 +330,7 @@ export default function MarketingEmailPage() {
             setUploadStatus('Starting background email campaign...');
 
             // Send campaign to backend for background processing
-            const response = await fetch('http://localhost:3001/start-campaign', {
+            const response = await fetch('https://marketing-email-for-candidates.onrender.com/start-campaign', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

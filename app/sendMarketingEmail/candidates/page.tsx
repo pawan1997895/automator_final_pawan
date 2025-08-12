@@ -643,7 +643,7 @@ export default function MarketingEmailPage() {
                                     </label>
                                     <Input
                                         type="text"
-                                        placeholder="Exciting opportunity for you!"
+                                        placeholder="Exciting opportunity for - {name}!"
                                         value={emailCampaign.subject}
                                         onChange={(e) => setEmailCampaign(prev => ({ ...prev, subject: e.target.value }))}
                                         className="w-full bg-white/10 border-white/20 text-white placeholder-gray-400"
@@ -655,7 +655,7 @@ export default function MarketingEmailPage() {
                                         Email Body *
                                     </label>
                                     <textarea
-                                        placeholder="Hi [Name], we have an exciting opportunity that matches your profile..."
+                                        placeholder="Hi {name}, we have an exciting opportunity that matches your profile..."
                                         value={emailCampaign.body}
                                         onChange={(e) => setEmailCampaign(prev => ({ ...prev, body: e.target.value }))}
                                         rows={6}

@@ -66,18 +66,18 @@ export default function OurTeam() {
             name="Saurabh Belote"
             role="CEO & Founder"
             linkedin="https://www.linkedin.com/in/saurabh-belote/" 
-            img="/images/team1.jpg"        />
+            img="/images/image.png"        />
           <TeamCard
             name="Suman Bera"
             role="Lead Product Engineer"
             linkedin="https://www.linkedin.com/in/suman-bera-816642191/"
-            img="/images/team2.jpg"
+            img="/images/image.png"
           />
           <TeamCard
             name="Pawan Kumar"
             role="Software Developer"
             linkedin="https://www.linkedin.com/in/pawan-yadav-022b76266/"
-            img="/images/team3.jpg"
+            img="/images/image.png"
            
           />
         </div>

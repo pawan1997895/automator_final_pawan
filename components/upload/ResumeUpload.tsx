@@ -71,11 +71,11 @@ export default function ResumeUpload({
           setApi_key(snapshot.val());
         } else {
           // Redirect if API key not found
-          window.location.href = '/gemini';
+          window.location.href = 'hr/gemini';
         }
       } catch (error) {
         console.error('Error fetching API key:', error);
-        window.location.href = '/gemini'; // Redirect on error
+        window.location.href = 'hr/gemini'; // Redirect on error
       }
     };
 

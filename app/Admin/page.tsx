@@ -10,6 +10,7 @@ const AdminPage = () => {
   const [accessDenied, setAccessDenied] = useState(false);
   const [adminEmails, setAdminEmails] = useState<string[]>([]);
   const router = useRouter();
+  const name = "suman";
 
   useEffect(() => {
     // Fetch admin emails from Firebase Realtime Database

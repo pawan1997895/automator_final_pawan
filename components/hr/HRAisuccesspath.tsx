@@ -6,6 +6,7 @@ import { MdOutlineAnalytics } from "react-icons/md";
 import { HiOutlineMail } from 'react-icons/hi';
 import { HiMiniArrowDownOnSquareStack } from "react-icons/hi2";
 import { FaListCheck } from "react-icons/fa6";
+const pawan = "pawan";
 
 // --- StepBox Component ---
 // This component is updated to remove the animation on the 'Hired' state.
